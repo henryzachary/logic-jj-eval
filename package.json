@@ -1,0 +1,20 @@
+{
+  "name": "logic-jj-eval",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CSI-4130/5130 course project: evaluating LLMs on turning spoken jiu-jitsu training notes into structured logs",
+  "scripts": {
+    "eval": "node src/run.js",
+    "eval:fake": "node src/run.js --fake",
+    "test": "vitest run"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.131.0",
+    "dotenv": "^17.4.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.10"
+  }
+}
