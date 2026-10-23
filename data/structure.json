@@ -1,0 +1,173 @@
+{
+ "_comment": "Labelled spoken notes for the `structure` job. `gold` fields that are absent are not scored. A win/problem is {match, position}: a predicted line is correct if it contains `match` (after normalising) and, when position is not null, carries that position. `exhaustive: true` means gold lists every line, so extra predicted lines count against precision. Items with source `author` are the author's own notes, labelled by the author; `synthetic` items were written for the harness. See eval/dataset/README.md.",
+ "items": [
+  {
+   "id": "syn-01",
+   "source": "synthetic",
+   "name": "Messy no-gi night, speech-to-text errors",
+   "said": "um so no gi tonight we did like six rounds of five minutes, and before that three positional rounds from mount bottom, I escaped two of them with the elbow knee but the last one I got stuck. we drilled knee cut entries. what worked, the hip bump sweep from closed guard hit twice, and I kept the underhook in half cart once. what went wrong I kept getting flattened in half guard when they crossfaced me and I gave up my back turning away in side control. pretty tired, I'd say a seven",
+   "gold": {
+    "type": "nogi",
+    "rounds": 6,
+    "roundMinutes": 5,
+    "rpe": 7,
+    "feeling": "tired",
+    "positional": [
+     {
+      "position": "mount",
+      "rounds": 3
+     }
+    ],
+    "wins": [
+     {
+      "match": "hip bump",
+      "position": "closed"
+     }
+    ],
+    "problems": [
+     {
+      "match": "flatten",
+      "position": "halfbot"
+     }
+    ]
+   }
+  },
+  {
+   "id": "syn-02",
+   "source": "synthetic",
+   "name": "Terse",
+   "said": "6 rounds, got smashed in half guard",
+   "gold": {
+    "rounds": 6,
+    "wins": [],
+    "problems": [
+     {
+      "match": "smash",
+      "position": "halfbot"
+     }
+    ],
+    "exhaustive": true
+   }
+  },
+  {
+   "id": "syn-03",
+   "source": "synthetic",
+   "name": "Beginner who names no positions",
+   "said": "Second class ever. We learned a sweep where you grab the arm and the leg and roll them over. In sparring I mostly got held down by a bigger guy and couldn't breathe. One guy let me practise the sweep and it worked.",
+   "gold": {
+    "wins": [
+     {
+      "match": "sweep",
+      "position": null
+     }
+    ],
+    "problems": [
+     {
+      "match": "held down",
+      "position": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "syn-04",
+   "source": "synthetic",
+   "name": "Mentions an injury",
+   "said": "Gi class, three rounds of six. Tweaked my knee a bit in the second round when someone fell on it so I sat out the last ones. Before that the collar choke from closed guard was working.",
+   "gold": {
+    "type": "gi",
+    "rounds": 3,
+    "roundMinutes": 6,
+    "feeling": "hurt",
+    "wins": [
+     {
+      "match": "collar choke",
+      "position": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "syn-05",
+   "source": "synthetic",
+   "name": "Gi competitor, positional only",
+   "said": "Comp class in the gi. No open rounds today, all positional: four from de la riva and four from passing. Berimbolo was there twice off de la riva. Passing I kept getting stuck in their knee shield and they'd recover guard. Drilled the long step. Hard session, nine out of ten.",
+   "gold": {
+    "type": "gi",
+    "rounds": 0,
+    "rpe": 9,
+    "positional": [
+     {
+      "position": "dlr",
+      "rounds": 4
+     },
+     {
+      "position": "guard",
+      "rounds": 4
+     }
+    ],
+    "wins": [
+     {
+      "match": "berimbolo",
+      "position": null
+     }
+    ],
+    "problems": [
+     {
+      "match": "knee shield",
+      "position": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "syn-06",
+   "source": "synthetic",
+   "name": "A gym's own words",
+   "said": "Open mat, five rolls. Kept winning the dogfight and coming up on the single, that's working. Kept getting stuck in the knee shield when I'm on top though, couldn't get past it.",
+   "gold": {
+    "type": "open_mat",
+    "rounds": 5,
+    "wins": [
+     {
+      "match": "dogfight",
+      "position": null
+     }
+    ],
+    "problems": [
+     {
+      "match": "knee shield",
+      "position": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "syn-07",
+   "source": "synthetic",
+   "name": "Two points in one breath",
+   "said": "No gi, eight rounds of five. Lost the back twice going for both hooks and also kept giving up the underhook standing. Armbar from mount hit once.",
+   "gold": {
+    "type": "nogi",
+    "rounds": 8,
+    "roundMinutes": 5,
+    "wins": [
+     {
+      "match": "armbar",
+      "position": null
+     }
+    ],
+    "problems": [
+     {
+      "match": "hooks",
+      "position": null
+     },
+     {
+      "match": "underhook",
+      "position": null
+     }
+    ]
+   }
+  }
+ ]
+}

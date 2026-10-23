@@ -1,0 +1,85 @@
+{
+ "_comment": "A short public position list for the course evaluation: id and name only.",
+ "positions": [
+  {
+   "id": "closed",
+   "name": "Closed Guard"
+  },
+  {
+   "id": "guard",
+   "name": "Guard"
+  },
+  {
+   "id": "dlr",
+   "name": "De La Riva Guard"
+  },
+  {
+   "id": "halfbot",
+   "name": "Half Guard (Bottom)"
+  },
+  {
+   "id": "halftop",
+   "name": "Half Guard (Top)"
+  },
+  {
+   "id": "butterfly",
+   "name": "Butterfly Guard"
+  },
+  {
+   "id": "singlex",
+   "name": "Single Leg X Guard"
+  },
+  {
+   "id": "mount",
+   "name": "Mount"
+  },
+  {
+   "id": "mountbot",
+   "name": "Mount (Bottom)"
+  },
+  {
+   "id": "side",
+   "name": "Side Control"
+  },
+  {
+   "id": "sidebot",
+   "name": "Side Control (Bottom)"
+  },
+  {
+   "id": "backtop",
+   "name": "Back Control"
+  },
+  {
+   "id": "backbot",
+   "name": "Back (Defending)"
+  },
+  {
+   "id": "turtlebot",
+   "name": "Turtle (Bottom)"
+  },
+  {
+   "id": "turtletop",
+   "name": "Turtle (Top)"
+  },
+  {
+   "id": "passing",
+   "name": "Guard Passing"
+  },
+  {
+   "id": "takedowns",
+   "name": "Takedowns"
+  },
+  {
+   "id": "legstop",
+   "name": "Leg Locks (Top)"
+  },
+  {
+   "id": "armtop",
+   "name": "Arm Attacks (Top)"
+  },
+  {
+   "id": "armbot",
+   "name": "Arm Attacks (Bottom)"
+  }
+ ]
+}
