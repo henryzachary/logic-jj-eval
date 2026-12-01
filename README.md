@@ -2,7 +2,7 @@
 
 CSI-4130/5130 Artificial Intelligence, course project (solo).
 
-**Status:** complete (2026-12-01). Report: [report/report.pdf](report/report.pdf). Video presentation: PASTE_VIDEO_LINK_HERE
+**Status:** complete (2026-12-01). Report: [report/report.pdf](report/report.pdf). Video presentation: https://drive.google.com/file/d/1pMX4CWsfuVveT8ireQOEa8zPZMbTd2KR/view
 
 ## Problem
 
@@ -93,7 +93,7 @@ Each run prints one line per model and prompt and saves everything to `results/`
 | Dec 1 | Model and prompt runs, report and final repository state |
 | Dec 1 | Presentation and demo |
 
-Video presentation: PASTE_VIDEO_LINK_HERE
+Video presentation: https://drive.google.com/file/d/1pMX4CWsfuVveT8ireQOEa8zPZMbTd2KR/view
 
 ## Citations and acknowledgements
 
