@@ -2,7 +2,7 @@
 
 CSI-4130/5130 Artificial Intelligence, course project (solo).
 
-**Status:** proposal and working harness (2026-10-23). Results are added as the work is done.
+**Status:** complete (2026-12-01). Report: [report/report.pdf](report/report.pdf). Video presentation: PASTE_VIDEO_LINK_HERE
 
 ## Problem
 
@@ -21,8 +21,8 @@ The product (Logic) is private and is not in this repository, as agreed with the
 
 For each *model x prompt variant*, every labelled note is sent to the model, which must answer through a tool call whose schema is `src/schema.js` (type, rounds, round length, positional rounds, wins, problems, effort, feeling). The answer is validated with zod and scored against hand-made labels.
 
-- **Models:** Claude Haiku, Sonnet and Opus (5.5 family); a non-Anthropic model and an open model if time allows (needs a small adapter; planned).
-- **Prompt variants** (`src/prompts.js`): `minimal` (one sentence), `guided` (explicit rules plus the position list), `guided-nopos` (rules without the list). Planned: schema-constrained tool call vs plain JSON text.
+- **Models:** Claude Haiku, Sonnet and Opus (5.5 family). Sonnet and Opus 5.5 refuse a forced tool call, so for them `src/model.js` sends the same request with `tool_choice` "auto" and one line asking for an answer only through the tool.
+- **Prompt variants** (`src/prompts.js`): `minimal` (one sentence, the baseline), `guided` (explicit rules plus the position list), `guided-nopos` (rules without the list).
 - **Metrics** (`src/metrics.js`, unit-tested):
   - line recall and precision against labelled lines (precision on items whose labels are exhaustive);
   - position-tag accuracy on matched lines;
@@ -31,6 +31,24 @@ For each *model x prompt variant*, every labelled note is sent to the model, whi
   - invented-word rate (words in the output the student never said);
   - schema failures, cost and median latency.
 - **Qualitative analysis:** side-by-side examples of best and worst outputs and a taxonomy of the errors, in the report.
+
+## Results (2026-12-01)
+
+7 labelled notes x 3 repeats = 21 calls per row.
+
+| Model | Prompt | Invented words | Failed calls | Cost, 21 calls | Median latency |
+| --- | --- | --- | --- | --- | --- |
+| Haiku 5.5 | minimal (baseline) | 9.6% | 3 of 21 | $0.0058 | 1.11 s |
+| Haiku 5.5 | guided | 3.7% | 0 of 21 | $0.0078 | 1.26 s |
+| Haiku 5.5 | guided-nopos | 3.5% | 1 of 21 | $0.0067 | 1.21 s |
+| Sonnet 5.5 | minimal (baseline) | 2.6% | 0 of 21 | $0.1333 | 1.75 s |
+| Sonnet 5.5 | guided | 2.6% | 0 of 21 | $0.1651 | 1.74 s |
+| Sonnet 5.5 | guided-nopos | 0.0% | 2 of 21 | $0.1456 | 2.29 s |
+| Opus 5.5 | minimal (baseline) | 0.0% | 0 of 21 | $0.3061 | 3.55 s |
+| Opus 5.5 | guided | 0.0% | 0 of 21 | $0.3602 | 3.89 s |
+| Opus 5.5 | guided-nopos | 0.0% | 0 of 21 | $0.3341 | 3.67 s |
+
+Line recall, precision, position accuracy and effort accuracy were 100% in every row; round count 100% except Sonnet guided (83.3%). The guided prompt cut Haiku's invented words from 9.6% to 3.7% and its failed calls from 3 to 0; Opus invented none. Results from production use of the app (lines kept, time to log, cost) are in the report.
 
 ## Data
 
@@ -50,7 +68,7 @@ data/       labelled notes (structure.json) and the position list
 src/        schema, prompt variants, model call, fake model, metrics, runner
 test/       unit tests for the metrics
 results/    raw model outputs and metric tables, one JSON file per run
-report/     final report (PDF), added by November 30
+report/     final report (PDF)
 ```
 
 ## Running it
@@ -72,17 +90,15 @@ Each run prints one line per model and prompt and saves everything to `results/`
 | Date | Milestone |
 | --- | --- |
 | Oct 27 | Repository link submitted |
-| Nov 8 | Dataset labelled; metrics checked |
-| Nov 20 | All model and prompt runs finished |
-| Nov 30 | Report and final repository state |
-| Dec 1 and 3 | Presentation and demo |
+| Dec 1 | Model and prompt runs, report and final repository state |
+| Dec 1 | Presentation and demo |
 
-Video presentation: _link added before the presentation._
+Video presentation: PASTE_VIDEO_LINK_HERE
 
 ## Citations and acknowledgements
 
 - Anthropic Claude models and API (<https://www.anthropic.com>), through the `@anthropic-ai/sdk` package.
 - Libraries: zod, dotenv, Vitest.
 - SystemBJJ, the author's earlier private teaching tool: some components of the product were adapted from it. None of that code is in this repository.
-- Related work to cite in the report: LLM-as-judge evaluation, structured-output reliability, and hallucination and faithfulness in summarisation (references to be added).
-- Claude Code (Anthropic) was used as a coding assistant during development, as approved by the instructor.
+- Related work: Maynez et al. (2020), faithfulness in abstractive summarization; Lewis et al. (2020), retrieval-augmented generation; Zheng et al. (2023), LLM-as-a-judge. Full list in the report.
+- Claude Code (Anthropic) was used as a coding assistant during development, as approved by the instructor. Claude (Anthropic) was used to organise the report and slides from the project's documentation.
