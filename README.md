@@ -2,6 +2,8 @@
 
 CSI-4130/5130 Artificial Intelligence, course project (solo).
 
+**Product context:** this evaluation is part of Ozu Jiu-Jitsu, live on the US App Store: https://apps.apple.com/us/app/ozu-jiu-jitsu/id6826702189 (the product code is private, as agreed with the instructor).
+
 **Status:** complete (2026-12-01). Report: [report/report.pdf](report/report.pdf). Video presentation: https://drive.google.com/file/d/1pMX4CWsfuVveT8ireQOEa8zPZMbTd2KR/view
 
 ## Problem
